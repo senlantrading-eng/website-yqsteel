@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
     <title>News Article | YQ Steel</title>
     <meta name="description" content="Read YQ Steel news articles, sourcing commentary, product notes, and export insights.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,225 +12,17 @@
     <link rel="stylesheet" href="css/style.css?v=1">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <meta name="theme-color" content="#ffffff">
-    <style>
-        :root {
-            --article-paper: #f7f3ea;
-            --article-ink: #1a1f1d;
-            --article-muted: #65706b;
-            --article-line: rgba(26, 31, 29, 0.12);
-            --article-accent: #a54d2d;
-            --article-accent-soft: rgba(165, 77, 45, 0.12);
-            --article-shadow: 0 24px 60px rgba(19, 27, 23, 0.10);
-        }
-
-        body.article-journal {
-            background:
-                radial-gradient(circle at top left, rgba(165, 77, 45, 0.08), transparent 30%),
-                linear-gradient(180deg, #fbf8f1 0%, #f3eee3 100%);
-            color: var(--article-ink);
-        }
-
-        .article-journal .hero {
-            min-height: auto;
-            padding: 148px 0 54px;
-            background:
-                linear-gradient(135deg, rgba(165, 77, 45, 0.08), rgba(26, 31, 29, 0.02)),
-                transparent;
-        }
-
-        .article-shell {
-            display: grid;
-            grid-template-columns: minmax(0, 1.65fr) 320px;
-            gap: 34px;
-            align-items: start;
-            padding-bottom: 84px;
-        }
-
-        .article-main,
-        .article-sidebar {
-            background: rgba(255, 255, 255, 0.82);
-            border: 1px solid var(--article-line);
-            border-radius: 32px;
-            box-shadow: var(--article-shadow);
-        }
-
-        .article-main {
-            overflow: hidden;
-        }
-
-        .article-wrap {
-            padding: 42px;
-        }
-
-        .article-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 14px;
-            border-radius: 999px;
-            background: var(--article-accent-soft);
-            color: var(--article-accent);
-            font-size: 0.8rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            margin-bottom: 18px;
-        }
-
-        .article-date {
-            font-size: 0.95rem;
-            color: var(--article-muted);
-            margin-bottom: 12px;
-        }
-
-        .article-title {
-            font-family: "Manrope", sans-serif;
-            font-size: clamp(2.2rem, 4.5vw, 3.45rem);
-            line-height: 1.1;
-            letter-spacing: -0.04em;
-            color: var(--article-ink);
-            margin-bottom: 18px;
-            max-width: 18ch;
-        }
-
-        .article-subtitle,
-        .article-subtitle-zh {
-            font-size: 1.04rem;
-            line-height: 1.9;
-            color: #48514d;
-            max-width: 64ch;
-        }
-
-        .article-subtitle-zh {
-            margin-top: 14px;
-            padding-bottom: 28px;
-            border-bottom: 1px solid var(--article-line);
-        }
-
-        .article-cover {
-            display: block;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            object-fit: cover;
-            border-radius: 24px;
-            border: 1px solid var(--article-line);
-            margin: 30px 0 28px;
-        }
-
-        .article-body h2 {
-            font-family: "Manrope", sans-serif;
-            font-size: 1.45rem;
-            line-height: 1.32;
-            margin: 36px 0 14px;
-            color: var(--article-ink);
-        }
-
-        .article-body p {
-            font-size: 1.03rem;
-            line-height: 1.95;
-            color: #313a36;
-            margin-bottom: 18px;
-        }
-
-        .article-body figure {
-            margin: 30px 0;
-            padding: 16px;
-            background: #fcfaf5;
-            border: 1px solid var(--article-line);
-            border-radius: 24px;
-        }
-
-        .article-body figure img {
-            width: 100%;
-            display: block;
-            border-radius: 18px;
-        }
-
-        .article-body figcaption {
-            margin-top: 12px;
-            color: var(--article-muted);
-            font-size: 0.92rem;
-            line-height: 1.7;
-        }
-
-        .article-sidebar {
-            position: sticky;
-            top: 124px;
-            padding: 28px;
-        }
-
-        .sidebar-block + .sidebar-block {
-            margin-top: 28px;
-            padding-top: 24px;
-            border-top: 1px solid var(--article-line);
-        }
-
-        .sidebar-block h3 {
-            font-size: 1.08rem;
-            margin-bottom: 12px;
-            color: var(--article-ink);
-        }
-
-        .sidebar-block p,
-        .sidebar-block li {
-            font-size: 0.95rem;
-            line-height: 1.8;
-            color: #53605a;
-        }
-
-        .sidebar-block ul {
-            padding-left: 18px;
-        }
-
-        .article-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--article-accent);
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .missing-card {
-            padding: 42px;
-            text-align: center;
-        }
-
-        .missing-card h1 {
-            margin-bottom: 14px;
-        }
-
-        .missing-card p {
-            color: var(--article-muted);
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
-
-        @media (max-width: 980px) {
-            .article-shell {
-                grid-template-columns: 1fr;
-            }
-
-            .article-sidebar {
-                position: static;
-            }
-
-            .article-wrap,
-            .missing-card {
-                padding: 28px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/archive-article.css">
 </head>
 <body class="article-journal">
     <nav class="navbar">
         <div class="container">
-            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+            <a href="./" class="logo" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
                 <img src="images/logo.jpg" alt="YQ Steel Logo" style="height: 48px; width: auto; border-radius: 8px;">
                 <span style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary);">YQ <span style="color: var(--accent-500);">STEEL</span></span>
             </a>
             <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
+                <li><a href="./">Home</a></li>
                 <li><a href="products.html">Products</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="yard.html">Our Yard</a></li>
@@ -243,6 +36,27 @@
 
     <section class="hero">
         <div class="container">
+            <div id="article-directory" class="article-main">
+                <div class="missing-card">
+                    <h1>Earlier steel trade articles</h1>
+                    <ul>
+                        <li><a href="news/2026-06-05-china-semis-port-throughput-buying-signals.html">China&#x27;s Semi-Finished Export Surge Is Changing June Buying Signals: Why Port Throughput and Excess-Capacity Pressure Now Matter Together</a></li>
+                        <li><a href="news/2026-06-04-china-steel-export-segmentation.html">China&#x27;s Steel Export Story Is Splitting in 2026: Why Semis Are Surging While Stainless and Higher-Scrutiny Cargoes Need Tighter Execution</a></li>
+                        <li><a href="news/2026-06-03-china-flat-steel-execution-window.html">China&#x27;s Flat-Steel Export Window Is Narrower, Not Closed: Why Order Quality and Port Execution Matter More in June</a></li>
+                        <li><a href="news/2026-06-02-china-steel-africa-routes.html">China Steel Exports Are Re-routing Toward Emerging Markets: Why New Africa-Bound Capacity Matters</a></li>
+                        <li><a href="news/2026-06-02-china-steel-export-mix-shift.html">China&#x27;s Steel Export Mix Is Shifting: Why Rising Semis and Softer Plate Flows Matter for Buyers</a></li>
+                        <li><a href="news/2026-06-01-china-flat-steel-exports-pricing-execution.html">China Flat-Steel Exports Cool, Yet Pricing Holds: What Buyers Should Watch in June</a></li>
+                        <li><a href="news/2026-05-29-china-steel-exports-trade-barriers-logistics.html">China Finished Steel Exports Ease, but Port Throughput and Semi-Finished Flows Keep Execution Channels Open</a></li>
+                        <li><a href="news/2026-05-28-china-hrc-export-offers-logistics-landed-cost.html">China HRC Export Offers Hold Steady, but Freight Variability Keeps Landed Costs Moving</a></li>
+                        <li><a href="news/2026-05-27-sea-hrc-signals-vietnam-logistics.html">Late-May HRC Signals in Southeast Asia: Vietnam Offer Moves, Narrowing Spreads, and What Buyers Should Lock In</a></li>
+                        <li><a href="news/2026-05-26-korea-ad-probe-specialty-steel-bars.html">Korea’s Anti-Dumping Probe on Chinese Specialty Steel Bars: What Changes for Procurement and Shipment Execution</a></li>
+                        <li><a href="news/2026-05-26-finished-vs-semis-export-lanes.html">Finished vs Semi-Finished Steel Exports: What the Diverging Signals Mean for Buyers</a></li>
+                        <li><a href="news/2026-05-25-freight-volatility-steel-export-execution.html">Freight Volatility Is Becoming Part of the Steel Offer: How to Protect Export Execution</a></li>
+                        <li><a href="news/2026-05-25-finished-steel-export-pressure.html">Why Finished Steel Exports Face More Pressure While Semi-Finished Cargo Stays Active</a></li>
+                    </ul>
+                    <a href="news.html">Browse all news</a>
+                </div>
+            </div>
             <div id="article-root"></div>
             <div id="article-missing" style="display: none;">
                 <div class="article-main">
@@ -326,6 +140,17 @@
 
             const params = new URLSearchParams(window.location.search);
             const id = params.get('id');
+            // Older bookmarks use a query string. Only redirect IDs with a published static page.
+            const directory = document.getElementById('article-directory');
+            if (!id) return;
+            const staticPage = Array.from(directory.querySelectorAll('a')).find(link =>
+                link.getAttribute('href') === 'news/' + id + '.html'
+            );
+            if (staticPage) {
+                window.location.replace(staticPage.href + window.location.hash);
+                return;
+            }
+            directory.hidden = true;
             const posts = Array.isArray(window.NEWS_POSTS) ? window.NEWS_POSTS : [];
             const post = posts.find(item => item.id === id);
             const articleRoot = document.getElementById('article-root');
