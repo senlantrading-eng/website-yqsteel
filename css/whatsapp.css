@@ -1,0 +1,40 @@
+/* Shared WhatsApp contact link; independent of page-specific layouts. */
+.yq-whatsapp {
+  position: fixed;
+  right: calc(24px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 16px;
+  background: var(--primary-600, #2563eb);
+  color: #fff;
+  box-shadow: var(--shadow-lg, 0 10px 24px rgb(15 23 42 / 18%));
+  font-family: var(--font-body, Arial, sans-serif);
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.yq-whatsapp:hover { background: var(--primary-700, #1d4ed8); color: #fff; }
+.yq-whatsapp:focus-visible { outline: 3px solid var(--accent-500, #f97316); outline-offset: 4px; }
+.yq-whatsapp svg { width: 26px; height: 26px; flex: none; fill: currentColor; }
+.yq-whatsapp strong, .yq-whatsapp small { display: block; }
+.yq-whatsapp strong { font-size: 14px; font-weight: 600; }
+.yq-whatsapp small { font-size: 12px; }
+@media (max-width: 640px) {
+  .yq-whatsapp {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    justify-content: center;
+  }
+  .yq-whatsapp span { display: none; }
+}
+@media print { .yq-whatsapp { display: none; } }
